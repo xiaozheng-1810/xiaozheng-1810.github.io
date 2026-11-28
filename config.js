@@ -1,7 +1,7 @@
-// 在 GitHub 开启 Discussions、安装 Giscus 后，填写分类信息即可启用评论。
+// Giscus 评论配置；文章路径用于关联对应的 Discussion。
 window.BLOG_GISCUS = {
   repo: 'xiaozheng-1810/xiaozheng.github.io',
   repoId: 'R_kgDOV_L8FA',
-  category: '',
-  categoryId: ''
+  category: 'Announcements',
+  categoryId: 'DIC_kwDOV_L8FM4DMK0A'
 };
