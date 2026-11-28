@@ -2,4 +2,8 @@
 - 文章
   - [从这里出发](/posts/hello.md)
   - [Vue 学习笔记](/posts/vue-notes.md)
+- AI 学习笔记
+  - [RAG 入门](/posts/rag.md)
+  - [LangChain 入门](/posts/langchain.md)
+  - [LangGraph 入门](/posts/langgraph.md)
 - [关于](/about.md)

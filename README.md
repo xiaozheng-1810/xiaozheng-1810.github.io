@@ -4,6 +4,12 @@
 
 > 把学习的点滴、项目中的思考和生活里的发现，慢慢记录下来。
 
+## AI 学习笔记
+
+- [RAG 入门：让大模型参考资料回答](/posts/rag.md)
+- [LangChain 入门：搭建大模型应用](/posts/langchain.md)
+- [LangGraph 入门：用图组织 AI 工作流](/posts/langgraph.md)
+
 ## 从这里开始
 
 - [第一篇文章：从这里出发](posts/hello.md)
