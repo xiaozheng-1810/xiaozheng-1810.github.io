@@ -1,4 +1,5 @@
 - [首页](/)
 - 文章
   - [从这里出发](/posts/hello.md)
+  - [Vue 学习笔记](/posts/vue-notes.md)
 - [关于](/about.md)
