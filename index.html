@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="小正的个人博客，记录学习、思考与生活。">
+  <meta name="theme-color" content="#ffffff">
+  <title>小正的博客</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">正在加载博客…</div>
+  <script src="config.js"></script>
+  <script>
+    window.$docsify = {
+      name: '小正的博客',
+      repo: 'https://github.com/xiaozheng-1810/xiaozheng.github.io',
+      loadSidebar: true,
+      subMaxLevel: 2,
+      auto2top: true,
+      notFoundPage: true,
+      search: { placeholder: '搜索文章', noData: '没有找到结果', depth: 3 },
+      plugins: [function (hook, vm) {
+        hook.doneEach(function () {
+          var settings = window.BLOG_GISCUS;
+          var path = vm.route.path;
+          if (!settings || !settings.categoryId || !path.startsWith('/posts/')) return;
+          var article = document.querySelector('.markdown-section');
+          if (!article) return;
+          var section = document.createElement('section');
+          section.className = 'comments';
+          var heading = document.createElement('h2');
+          heading.textContent = '留言与讨论';
+          section.appendChild(heading);
+          var script = document.createElement('script');
+          script.src = 'https://giscus.app/client.js';
+          var attributes = {
+            'data-repo': settings.repo,
+            'data-repo-id': settings.repoId,
+            'data-category': settings.category,
+            'data-category-id': settings.categoryId,
+            'data-mapping': 'specific',
+            'data-term': path,
+            'data-strict': '0',
+            'data-reactions-enabled': '1',
+            'data-emit-metadata': '0',
+            'data-input-position': 'bottom',
+            'data-theme': 'light',
+            'data-lang': 'zh-CN',
+            'crossorigin': 'anonymous'
+          };
+          Object.keys(attributes).forEach(function (key) { script.setAttribute(key, attributes[key]); });
+          script.async = true;
+          section.appendChild(script);
+          article.appendChild(section);
+        });
+      }]
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+</body>
+</html>
