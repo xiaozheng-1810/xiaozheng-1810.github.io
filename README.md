@@ -6,9 +6,9 @@
 
 ## AI 学习笔记
 
-- [RAG 入门：让大模型参考资料回答](/posts/rag.md)
-- [LangChain 入门：搭建大模型应用](/posts/langchain.md)
-- [LangGraph 入门：用图组织 AI 工作流](/posts/langgraph.md)
+- [RAG：从检索到可信回答](/posts/rag.md)
+- [LangChain：构建大模型应用的组件与实践](/posts/langchain.md)
+- [LangGraph：设计可控制的 AI 工作流](/posts/langgraph.md)
 
 ## 从这里开始
 
