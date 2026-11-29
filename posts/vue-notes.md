@@ -1,12 +1,38 @@
-# Vue 学习笔记
+# Vue：响应式界面与组件
 
-这是我的第一篇学习笔记。
+> Vue 用声明式模板和响应式状态驱动界面。状态变化后，框架根据依赖更新视图，适合构建交互式页面。
 
-## 什么是 Vue
+## 从组件开始
 
-Vue 是一个用于构建用户界面的 JavaScript 框架。
+Vue 3 常用单文件组件：`<template>` 描述界面，`<script setup>` 定义状态与行为，`<style>` 定义样式。
 
-## 我的收获
+```vue
+<script setup lang="ts">
+import { computed, ref } from 'vue'
 
-- 学会了创建组件
-- 了解了响应式数据
+const name = ref('')
+const greeting = computed(() => name.value.trim() ? `你好，${name.value}` : '请输入名字')
+</script>
+
+<template>
+  <label for="name">名字</label>
+  <input id="name" v-model="name">
+  <p>{{ greeting }}</p>
+</template>
+```
+
+`ref` 创建响应式值；脚本中用 `.value` 访问，模板中通常自动解包。`computed` 适合由现有状态推导结果。需要执行异步请求等副作用时，可使用 `watch`，并处理请求取消或过期结果。
+
+## 常用模板能力
+
+使用 `v-if` 表示条件渲染，`v-for` 渲染列表并提供稳定的 `:key`，`@click` 监听事件，`:disabled` 绑定属性。用户输入使用插值默认按文本处理；不要对不可信内容直接使用 `v-html`。
+
+## 组件与数据流
+
+父组件通过 props 传入数据，子组件通过 emits 通知事件；不要直接修改 props。跨页面共享状态可以使用 Pinia 等状态管理工具，简单的局部状态不必提前全局化。
+
+## 工程实践
+
+通过 Vue Router 组织页面和参数；API 请求封装在独立模块，区分加载、空数据和失败状态。服务端仍需校验身份与权限。使用键盘、手机尺寸及慢网络检查交互。
+
+[Vue 官方指南](https://cn.vuejs.org/guide/introduction.html)

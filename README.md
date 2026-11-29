@@ -10,6 +10,14 @@
 - [LangChain：构建大模型应用的组件与实践](/posts/langchain.md)
 - [LangGraph：设计可控制的 AI 工作流](/posts/langgraph.md)
 
+
+## 学习笔记
+
+- [AI 学习笔记](/posts/rag.md)：RAG、LangChain 和 LangGraph
+- [前端学习笔记](/posts/vue-notes.md)：Vue、HTML、CSS、JavaScript 和微信小程序
+- [Python 学习笔记](/posts/python.md)：Python、FastAPI、SQLAlchemy 和 Pydantic
+- [Java 学习笔记](/posts/java.md)：Java 核心、Spring Boot、Spring Cloud、Spring Cloud Alibaba 和 Spring AI
+
 ## 从这里开始
 
 - [第一篇文章：从这里出发](posts/hello.md)

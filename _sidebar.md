@@ -1,9 +1,25 @@
 - [首页](/)
 - 文章
   - [从这里出发](/posts/hello.md)
-  - [Vue 学习笔记](/posts/vue-notes.md)
 - AI 学习笔记
-  - [RAG：检索增强生成](/posts/rag.md)
-  - [LangChain：组件与实践](/posts/langchain.md)
-  - [LangGraph：工作流](/posts/langgraph.md)
+  - [RAG](/posts/rag.md)
+  - [LangChain](/posts/langchain.md)
+  - [LangGraph](/posts/langgraph.md)
+- 前端学习笔记
+  - [Vue](/posts/vue-notes.md)
+  - [HTML](/posts/html.md)
+  - [CSS](/posts/css.md)
+  - [JavaScript](/posts/javascript.md)
+  - [微信小程序](/posts/wechat-miniprogram.md)
+- Python 学习笔记
+  - [Python 基础](/posts/python.md)
+  - [FastAPI](/posts/fastapi.md)
+  - [SQLAlchemy](/posts/sqlalchemy.md)
+  - [Pydantic](/posts/pydantic.md)
+- Java 学习笔记
+  - [Java 基础与面试](/posts/java.md)
+  - [Spring Boot](/posts/spring-boot.md)
+  - [Spring Cloud](/posts/spring-cloud.md)
+  - [Spring Cloud Alibaba](/posts/spring-cloud-alibaba.md)
+  - [Spring AI](/posts/spring-ai.md)
 - [关于](/about.md)
