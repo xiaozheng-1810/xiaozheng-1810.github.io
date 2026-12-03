@@ -38,3 +38,19 @@ with Session(engine) as session:
 将需要原子完成的操作放在同一事务；避免在事务中等待慢速网络。使用参数化查询，按业务条件限制数据范围。数据结构演进可使用 Alembic，索引和查询计划应在目标数据库验证。SQLite 示例不能证明 MySQL 或 PostgreSQL 的锁和并发行为。
 
 [SQLAlchemy 统一教程](https://docs.sqlalchemy.org/en/20/tutorial/)
+
+## 查询与事务边界
+
+```python
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+# engine 与 Note 按上文示例创建
+with Session(engine) as session:
+    statement = select(Note).where(Note.title == "学习事务")
+    for note in session.scalars(statement):
+        print(note.id, note.title)
+```
+
+示例依赖上文定义的 engine 和 Note。Session 不应跨并发请求共享；一次业务事务需要同时成功或回滚。索引、隔离级别和锁行为依赖数据库，不能拿 SQLite 的表现推断 MySQL。
+
+练习：在同一个 session.begin() 中添加两条记录并主动抛异常，确认两条都没有提交。

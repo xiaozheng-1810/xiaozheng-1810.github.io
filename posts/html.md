@@ -53,3 +53,20 @@
 - 对用户输入进行恰当的转义和服务端验证，避免把不可信内容当作 HTML 注入。
 
 [MDN HTML 文档](https://developer.mozilla.org/zh-CN/docs/Web/HTML)
+
+## 语义、输入与安全
+
+浏览器解析 HTML 形成 DOM；加载 CSS 后布局与绘制，脚本可以操作 DOM。用语义元素表达内容，而不是仅按外观选标签。
+
+```html
+<form id="ask-form">
+  <label for="question">你的问题</label>
+  <input id="question" name="question" required maxlength="500">
+  <button type="submit">查询</button>
+</form>
+<p role="status" aria-live="polite"></p>
+```
+
+label 关联控件，required 是浏览器侧提示，服务端仍需校验。图片的 alt 描述有意义的内容；标题按层级排列。用键盘 Tab 检查可达性。
+
+练习：给表单增加文件上传控件，只允许选择 .txt/.md，并说明 accept 不是安全校验。

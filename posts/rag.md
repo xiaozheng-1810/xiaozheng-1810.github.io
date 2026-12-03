@@ -168,3 +168,22 @@ else:
 - [LangChain：构建 RAG 应用](https://docs.langchain.com/oss/python/langchain/rag)
 
 继续阅读：[LangChain](/posts/langchain.md) · [LangGraph](/posts/langgraph.md)
+
+## 十、把理论放进可运行项目
+
+[文档知识库助手](/posts/project-guide.md)将上传、检索和来源展示连起来。基础实现是字符匹配，不是向量检索，也没有调用模型：这是为了先验证数据流，再替换检索器。
+
+实施时先定义输入输出：文档包含 source 与 text；检索接受问题并返回片段与来源；生成阶段只能使用当前用户获准的片段。升级为 embedding 时，在离线索引和在线查询使用兼容模型，记录索引版本。检索无结果、模型超时和冲突证据都需要明确处理。
+
+### 分块练习
+
+```python
+def chunks(text: str, size: int = 100):
+    if size <= 0:
+        raise ValueError("size 必须大于零")
+    return [text[i:i + size] for i in range(0, len(text), size)]
+
+print(chunks("abcdef", 2))  # ['ab', 'cd', 'ef']
+```
+
+这是固定长度示意，不考虑句子边界。练习：尝试按段落切分，再用固定问题集比较哪一种保留了完整规则。

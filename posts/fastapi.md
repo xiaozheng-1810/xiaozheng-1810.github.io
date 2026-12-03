@@ -39,3 +39,24 @@ def create_note(note: NoteIn):
 明确响应模型、错误码、超时和日志脱敏；使用数据库事务保护写入，配置跨域时限制允许来源。生产环境按部署场景配置进程、反向代理和健康检查。
 
 [FastAPI 官方教程](https://fastapi.tiangolo.com/tutorial/)
+
+## 路径、响应与依赖
+
+```python
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+app = FastAPI()
+class Item(BaseModel):
+    name: str
+
+@app.get("/items/{item_id}", response_model=Item)
+def get_item(item_id: int):
+    if item_id != 1:
+        raise HTTPException(status_code=404, detail="未找到")
+    return Item(name="笔记")
+```
+
+将代码保存为 main.py 后运行 uvicorn main:app --reload。response_model 约束输出；依赖注入可为每次请求提供数据库会话和当前用户。路径参数本身不证明用户拥有资源，查询条件仍应包含授权范围。
+
+练习：增加空名称校验，并测试 200、404 和非法路径参数；在项目示例中再测试上传与无证据问题。

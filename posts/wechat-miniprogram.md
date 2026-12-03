@@ -44,3 +44,17 @@ Page({
 使用 `wx.request` 访问服务端时，需要按平台要求配置合法域名及 HTTPS。登录态应由服务端校验；前端隐藏按钮不能代替权限控制。开发者工具和真机在网络、权限与性能上可能不同，发布前应验证目标机型和异常状态。
 
 [微信小程序官方文档](https://developers.weixin.qq.com/miniprogram/dev/framework/)
+
+## 设备能力与页面生命周期
+
+小程序并非普通浏览器网页。页面通过 onLoad、onShow 等生命周期处理不同阶段，网络、存储和设备能力使用平台 API；界面与逻辑层的更新通过 setData 进行。
+
+```javascript
+Page({
+  data: { loading: false, message: '' },
+  onShow() { this.setData({ message: '页面已显示' }); },
+  onUnload() { /* 清理定时器或监听 */ }
+});
+```
+
+接入网络时配置合法域名，并在开发工具和真机验证 HTTPS、授权、失败提示与弱网行为。练习：为上传按钮增加加载和失败状态；不要将密钥硬编码在小程序。

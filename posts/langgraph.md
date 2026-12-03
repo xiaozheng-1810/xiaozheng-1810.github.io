@@ -152,3 +152,19 @@ class State(TypedDict):
 - [人工介入与中断](https://docs.langchain.com/oss/python/langgraph/interrupts)
 
 继续阅读：[RAG](/posts/rag.md) · [LangChain](/posts/langchain.md)
+
+## 九、从线性流程扩展到有状态流程
+
+在知识库助手中，可将流程拆为“检索→判断→回答或拒答”。每个节点只负责一步，状态包含问题、证据和结果；不要把 API 密钥放入状态。
+
+```python
+def route(state: dict) -> str:
+    return "answer" if state.get("sources") else "no_evidence"
+
+assert route({"sources": []}) == "no_evidence"
+assert route({"sources": [{"text": "示例"}]}) == "answer"
+```
+
+这是普通函数，用于单测路由，不需要 LangGraph。正式接入图时用条件边连接节点；先设置最大循环次数，再考虑检查点和人工审核。恢复时有副作用的节点可能重试，外部写操作应按业务幂等键去重。
+
+练习：增加证据过期分支，写三个测试覆盖有效、过期和无证据。

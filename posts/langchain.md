@@ -149,3 +149,23 @@ RAG 场景常用加载器读取资料、切分文档，用 embedding 建立索�
 - [Agent 与工具调用](https://docs.langchain.com/oss/python/langchain/agents)
 
 继续阅读：[RAG](/posts/rag.md) · [LangGraph](/posts/langgraph.md)
+
+## 八、项目中如何使用 LangChain
+
+先运行 [知识库助手](/posts/project-guide.md)，理解检索接口，再把检索器、提示词和模型组合。项目基础版没有模型依赖；以下只演示如何检查检索证据：
+
+```python
+from kb import KnowledgeBase
+kb = KnowledgeBase()
+kb.add("guide.txt", "请假应提前三天申请。")
+for result in kb.search("请假"):
+    print(result["source"], result["text"])
+```
+
+在示例目录执行可获得来源。若接入聊天模型，必须安装对应提供方依赖、设置密钥或本地地址，并明确费用及网络要求。模型结果需要引用校验；不要把模型生成的 JSON 直接视为已授权的业务操作。
+
+### 面试复习
+
+- Runnable 组合解决什么问题？让提示词、模型和转换步骤可以统一调用；它不替代对每个步骤的测试。
+- 工具执行失败怎么办？区分参数错误和暂时故障，设置有限重试，并给用户可理解的反馈。
+- 练习：给工具加一个不可访问的文档 ID，确认服务端拒绝。

@@ -36,3 +36,29 @@ const greeting = computed(() => name.value.trim() ? `你好，${name.value}` : '
 通过 Vue Router 组织页面和参数；API 请求封装在独立模块，区分加载、空数据和失败状态。服务端仍需校验身份与权限。使用键盘、手机尺寸及慢网络检查交互。
 
 [Vue 官方指南](https://cn.vuejs.org/guide/introduction.html)
+
+## 列表、组件和请求状态
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+const loading = ref(false)
+const error = ref('')
+async function search() {
+  loading.value = true
+  error.value = ''
+  try {
+    const res = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: '请假' }) })
+    if (!res.ok) throw new Error('请求失败')
+  } catch {
+    error.value = '服务暂不可用'
+  } finally { loading.value = false }
+}
+</script>
+<template>
+  <button :disabled="loading" @click="search">查询</button>
+  <p v-if="error" role="alert">{{ error }}</p>
+</template>
+```
+
+示例要求 Vue 3 和可访问的同源 /ask；开发服务器与后端分端口时需配置代理。跨域和服务端授权是不同问题。练习：把响应中的来源显示为列表，为每项使用稳定 key。

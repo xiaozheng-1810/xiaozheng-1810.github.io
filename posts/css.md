@@ -40,3 +40,16 @@ button:focus-visible { outline: 3px solid #2456c0; outline-offset: 3px; }
 - 避免只用颜色表达状态；为动画考虑 `prefers-reduced-motion`。
 
 [MDN CSS 文档](https://developer.mozilla.org/zh-CN/docs/Web/CSS)
+
+## 层叠、布局与响应式练习
+
+计算样式时考虑来源、重要性、层叠层、特异性和顺序；不要认为“最后一条总是胜出”。Flex 适合一维布局，Grid 适合二维布局。
+
+```css
+:root { --space: 1rem; --ink: #1f2937; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--space); }
+@media (max-width: 48rem) { .layout { grid-template-columns: 1fr; } }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+```
+
+练习：把问答区和来源区做成双列，窄屏改成单列；放大到 200% 检查文字不被截断。盒模型使用 border-box 时，声明宽度包含内边距和边框。

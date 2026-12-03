@@ -4,6 +4,11 @@
 
 > 把学习的点滴、项目中的思考和生活里的发现，慢慢记录下来。
 
+## 项目实战
+
+- [文档知识库助手：从零开始](/posts/project-guide.md)
+- [从本地演示到完整系统](/posts/knowledge-e2e.md)
+
 ## AI 学习笔记
 
 - [RAG：从检索到可信回答](/posts/rag.md)

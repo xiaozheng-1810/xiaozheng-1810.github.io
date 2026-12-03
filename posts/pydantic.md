@@ -29,3 +29,18 @@ except ValidationError as exc:
 避免把密码、令牌等敏感字段写入日志或返回。数据库查询和网络请求通常不宜藏在简单字段验证里。
 
 [Pydantic 模型文档](https://docs.pydantic.dev/latest/concepts/models/)
+
+## 字段约束与严格校验
+
+```python
+from pydantic import BaseModel, ConfigDict, Field
+class Question(BaseModel):
+    model_config = ConfigDict(strict=True)
+    question: str = Field(min_length=1, max_length=500)
+
+print(Question.model_validate({"question": "什么是 RAG？"}).model_dump())
+```
+
+strict 模式减少隐式转换；格式校验不能替代业务校验或资源授权。输入、输出和数据库对象按职责分别建模，避免响应暴露内部字段。
+
+练习：分别传入空字符串和数字，观察 ValidationError；给问题增加仅包含空白时的拒绝规则。

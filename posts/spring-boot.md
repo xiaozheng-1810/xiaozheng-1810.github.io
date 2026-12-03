@@ -38,3 +38,20 @@ public class DemoApplication {
 `@Transactional` 常用于服务层事务边界，但要理解代理调用、异常回滚规则和数据源配置；同类内部调用等情况可能绕过代理。对外接口还需认证授权、校验、统一错误处理和日志脱敏。
 
 [Spring Boot 官方文档](https://docs.spring.io/spring-boot/reference/)
+
+## 请求、服务与数据访问
+
+Controller 接收 HTTP 和验证输入；Service 定义业务用例与事务；Repository 或 Mapper 执行查询。DTO 控制对外字段，实体表示持久化数据。对当前用户的权限与数据范围应在服务端执行。
+
+```java
+@RestController
+@RequestMapping("/api")
+class GreetingController {
+    @GetMapping("/greetings")
+    Map<String, String> greeting(@RequestParam(defaultValue = "朋友") String name) {
+        return Map.of("message", "你好，" + name);
+    }
+}
+```
+
+代码片段需要 Spring Web 项目和对应 import。事务由 Spring 代理管理，内部自调用可能绕过代理；异常回滚规则也要明确。练习：使用 MockMvc 验证默认参数、正常参数和输入错误。

@@ -57,3 +57,21 @@ async function loadPosts() {
 - 使用浏览器开发者工具查看 Console、Network 和断点。
 
 [MDN JavaScript 指南](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide)
+
+## 异步、错误和事件循环
+
+同步代码执行完后，事件循环会在适当时机处理任务和微任务。Promise 的 then 回调属于微任务；不要仅凭“写在后面”判断异步结果顺序。
+
+```javascript
+async function ask(question) {
+  const response = await fetch('/ask', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({question})
+  });
+  if (!response.ok) throw new Error('请求失败：' + response.status);
+  return response.json();
+}
+```
+
+这个函数需要先启动知识库示例服务。页面应分别展示加载、无结果和失败状态；使用 textContent 输出不可信文本。练习：连续发送两个问题时，防止较早请求覆盖较新结果。

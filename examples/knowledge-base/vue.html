@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue 知识库</title>
+<style>body{max-width:760px;margin:3rem auto;padding:0 1rem;font:16px/1.7 system-ui;color:#20304b}section{padding:1rem;border:1px solid #dce5ef;border-radius:12px;margin:1rem 0}button,input{font:inherit;padding:.4rem}.error{color:#a21b1b}</style>
+<div id="app">
+  <h1>Vue 知识库</h1>
+  <p>文本只保存在当前进程；演示仅供本机使用，未调用模型。</p>
+  <section>
+    <h2>上传文档</h2>
+    <input type="file" accept=".txt,.md" @change="selectFile">
+    <button :disabled="loading" @click="upload">上传</button>
+    <p role="status">{{ status }}</p>
+  </section>
+  <section>
+    <h2>查找原文</h2>
+    <label for="question">问题</label>
+    <input id="question" v-model="question">
+    <button :disabled="loading" @click="ask">查找</button>
+    <p v-if="error" class="error" role="alert">{{ error }}</p>
+    <p v-if="answer">{{ answer }}</p>
+    <ul><li v-for="(item, index) in sources" :key="index"><strong>{{ item.source }}</strong>：{{ item.text }}</li></ul>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+<script>
+const { createApp, ref } = Vue;
+createApp({
+  setup() {
+    const file = ref(null), question = ref(''), status = ref(''), error = ref('');
+    const loading = ref(false), answer = ref(''), sources = ref([]);
+    function selectFile(event) { file.value = event.target.files[0] || null; }
+    async function upload() {
+      if (!file.value) { status.value = '请先选择文件'; return; }
+      loading.value = true; status.value = '';
+      try {
+        const form = new FormData(); form.append('file', file.value);
+        const response = await fetch('/documents', { method: 'POST', body: form });
+        const data = await response.json();
+        status.value = response.ok ? data.message : data.detail;
+      } catch { status.value = '上传失败，请检查服务'; }
+      finally { loading.value = false; }
+    }
+    async function ask() {
+      loading.value = true; error.value = ''; answer.value = ''; sources.value = [];
+      try {
+        const response = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: question.value }) });
+        if (!response.ok) throw new Error('请输入有效问题');
+        const data = await response.json(); answer.value = data.answer; sources.value = data.sources;
+      } catch (err) { error.value = err.message || '请求失败'; }
+      finally { loading.value = false; }
+    }
+    return { question, status, error, loading, answer, sources, selectFile, upload, ask };
+  }
+}).mount('#app');
+</script>
+</html>

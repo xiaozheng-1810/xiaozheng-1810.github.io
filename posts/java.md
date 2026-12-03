@@ -43,3 +43,23 @@ JVM 管理运行时内存并通过垃圾回收回收不可达对象；内存泄�
 示例需导入对应的 `java.util` 和 `java.util.concurrent.atomic` 类。不同 JDK 与数据库版本的实现细节可能不同。
 
 [Java 文档](https://docs.oracle.com/en/java/)
+
+## 面向对象与异常
+
+```java
+import java.util.List;
+public class Demo {
+    static long activeCount(List<Boolean> states) {
+        return states.stream().filter(Boolean::booleanValue).count();
+    }
+    public static void main(String[] args) {
+        System.out.println(activeCount(List.of(true, false, true)));
+    }
+}
+```
+
+保存为 Demo.java，运行 javac Demo.java 和 java Demo，输出 2。接口定义能力，类负责实现；异常用于表达调用者需要处理的失败，不应吞掉错误。
+
+## 继续深入
+
+理解 equals/hashCode 契约、集合并发、JMM happens-before、线程池拒绝策略、JVM 垃圾回收与 SQL 索引。面试时解释适用条件、代价与项目中的验证，而非背诵固定结论。
